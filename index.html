@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Leyla Yardımcı</title>
+  <meta name="description" content="Academic website of Leyla Yardımcı, Visiting Assistant Professor of Mathematics at Colgate University. A menu switches between Home, Research, Teaching and Mentoring.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="name">Leyla Yardımcı</p>
+    <nav aria-label="Main">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#research">Research</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#mentoring">Mentoring</a>
+    </nav>
+  </header>
+
+  <main>
+  <!-- ===== HOME ===== -->
+  <article id="home-page" class="view">
+    <h1 class="hidden">Leyla Yardımcı</h1>
+    <section class="intro">
+      <div>
+        <p>I am a Visiting Assistant Professor in the Department of Mathematics at Colgate University. I received my PhD from Wesleyan University in May 2025. My advisor was <a href="https://dconstantine.faculty.wesleyan.edu/">David Constantine</a>.</p>
+        <p>My research interests are in geometry, topology, and their applications to machine learning.</p>
+      </div>
+      <img class="photo" src="photo.jpg" alt="Leyla Yardımcı" width="220" height="270">
+    </section>
+
+    <h2>Updates</h2>
+    <dl>
+      <dt>Fall 2025</dt><dd>Started as a Visiting Assistant Professor at Colgate University.</dd>
+      <dt>May 2025</dt><dd>Received my PhD in Mathematics from Wesleyan University.</dd>
+    </dl>
+
+    <h2>Contact</h2>
+    <p>Department of Mathematics, Colgate University<br>
+    13 Oak Drive, Hamilton, NY 13346, USA<br>
+    <a href="mailto:lyardimci@colgate.edu">lyardimci@colgate.edu</a></p>
+  </article>
+
+  <!-- ===== RESEARCH ===== -->
+  <article id="research-page" class="view" hidden>
+    <h1>Research</h1>
+    <p>My goal is to use tools from geometry and topology in machine learning.</p>
+
+    <h2>Current work</h2>
+    <p>I am currently exploring how topological and geometric tools can be used in machine learning.</p>
+
+    <h2>Doctoral research</h2>
+    <p>My PhD was in Hilbert geometry, a generalization of hyperbolic geometry. I studied the geodesic flow, which describes how a point moves along the straightest possible paths in a space. I proved that the geodesic flow of some Hilbert geometries satisfies the strong specification property.</p>
+  </article>
+
+  <!-- ===== TEACHING ===== -->
+  <article id="teaching-page" class="view" hidden>
+    <h1>Teaching</h1>
+    <p>I believe students learn mathematics best when they discover ideas themselves, and my role is to design the path and support every student along it.</p>
+
+    <h2>In my classroom</h2>
+    <p>I structure my classes around active learning, with group work at the center. Students work together on worksheets that guide them to new ideas. This also helps them learn to collaborate and explain ideas to each other.</p>
+    <p>I often use Desmos and GeoGebra to help students see the geometric meaning behind the math.</p>
+
+    <h2>Colgate University <span class="role">(instructor of record)</span></h2>
+    <dl>
+      <dt>Spring 2027</dt><dd>Calculus II and Calculus III</dd>
+      <dt>Fall 2026</dt><dd>Calculus I and Calculus II</dd>
+      <dt>Spring 2026</dt><dd>Calculus I and Calculus II</dd>
+      <dt>Fall 2025</dt><dd>Calculus I and Calculus II</dd>
+    </dl>
+
+    <h2>Wesleyan University <span class="role">(instructor of record)</span></h2>
+    <dl>
+      <dt>Fall 2024</dt><dd>Elementary Statistics</dd>
+      <dt>Fall 2022</dt><dd>Elements of Calculus</dd>
+      <dt>Fall 2021</dt><dd>Elements of Calculus</dd>
+    </dl>
+    <p>I was also a teaching assistant for Real Analysis, Abstract Algebra, Discrete Mathematics, Linear Algebra, Vectors and Matrices, Multivariable Calculus, and Calculus I.</p>
+
+    <h2>Middle East Technical University (METU) <span class="role">(recitations for engineering students)</span></h2>
+    <dl>
+      <dt>Spring 2019</dt><dd>Calculus of Functions of Several Variables</dd>
+      <dt>Fall 2018</dt><dd>Calculus with Analytic Geometry</dd>
+      <dt>Spring 2018</dt><dd>Calculus with Analytic Geometry</dd>
+    </dl>
+  </article>
+
+  <!-- ===== MENTORING ===== -->
+  <article id="mentoring-page" class="view" hidden>
+    <h1>Mentoring</h1>
+    <p>As a first-generation college student, I did not find my way easily. I was lucky to have great teachers who helped me. Now I want to do the same for my students, especially those who have little guidance.</p>
+
+    <h2>Directed reading</h2>
+    <p>DRP Turkey is an online directed reading program that pairs undergraduates with mentors.</p>
+    <dl>
+      <dt>Summer 2025</dt><dd>Classification of surfaces<br>DRP Turkey, undergraduate student</dd>
+      <dt>Summer 2024</dt><dd>The Cartan–Hadamard theorem<br>DRP Turkey, undergraduate student</dd>
+      <dt>Summer 2023</dt><dd>The Cartan–Hadamard theorem<br>DRP Turkey, undergraduate student</dd>
+      <dt>Spring 2023</dt><dd>Beyond Bowen’s specification property<br>Big Ideas in Dynamics, AIM Research Community for Graduate Students in Dynamics</dd>
+    </dl>
+
+  </article>
+  </main>
+
+  <footer>Last updated: December 2026</footer>
+
+  <script>
+  {
+    // Shows the page that was chosen in the menu
+    const links = [...document.querySelectorAll('nav a[href^="#"]')];
+    const show = id => {
+      if (!document.getElementById(id + '-page')) id = 'home';
+      document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== id + '-page');
+      links.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+      scrollTo(0, 0);
+    };
+    links.forEach(a => a.addEventListener('click', () => show(a.hash.slice(1))));
+    addEventListener('hashchange', () => show(location.hash.slice(1)));
+    show(location.hash.slice(1));
+  }
+  </script>
+</body>
+</html>
